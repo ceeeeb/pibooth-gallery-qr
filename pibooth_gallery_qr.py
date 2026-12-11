@@ -13,7 +13,7 @@ import qrcode
 import pibooth
 from pibooth.utils import LOGGER
 
-__version__ = "1.0.1"
+__version__ = "1.0.2"
 
 SECTION = "GALLERY_QR"
 
@@ -94,10 +94,11 @@ def pibooth_startup(app, cfg):
         LOGGER.info("Gallery QR disabled")
         return
 
-    photos_dir = cfg.get('GENERAL', 'directory').strip()
-    if not photos_dir:
+    photo_dirs = cfg.gettuple('GENERAL', 'directory', 'path')
+    if not photo_dirs:
         LOGGER.error("Gallery QR: [GENERAL] directory is empty")
         return
+    photos_dir = photo_dirs[0]
 
     session_file = cfg.get(SECTION, 'session_file').strip()
     try:
